@@ -1,0 +1,69 @@
+QUOTE G1 V1
+  Period          2026-12-21 10:00 to 2026-12-21 13:00
+  Mode            HOURLY (3 h / 1 d billed, 0 weekend h)
+  Hourly price    300.00
+  Daily price     1,500.00
+  Trip price      300.00
+  Km allowance    45 km
+  Protection fee  150.00
+  Deposit         2,500.00
+
+BOOKING B1 CONFIRMED mode=HOURLY price=300.00 deposit=2,500.00
+BOOKING B2 REJECTED AGE
+BOOKING B3 REJECTED UNAVAILABLE
+TRIP B1 STARTED
+EXTENSION B1 OK +1h charge=100.00 new_end=2026-12-21 14:00
+TRIP B1 CLOSED total=3,700.00 refund_after_hold=0.00 claim=650.00
+BILL B1 guest G1 vehicle V1
+  Trip price (HOURLY)                               300.00
+  Extension (1 h)                                   100.00
+  Protection fee                                    150.00
+  Excess km (25 km x 12.00)                         300.00
+  Late fee (1 started h)                            150.00
+  Inconvenience fee                                   0.00
+  Fuel (2/8 short)                                1,200.00
+  Damage liability (assessed 1,500.00)            1,500.00
+  TOTAL BILL                                      3,700.00
+  Deposit held                                    2,500.00
+  Deducted: late fee                                150.00
+  Deducted: fuel                                  1,200.00
+  Deducted: excess km                               300.00
+  Deducted: damage                                  850.00
+  Unpaid, raised as claim                           650.00
+  Deposit refundable from 2026-12-24 14:40            0.00
+
+LEDGER B1 guest G1
+  BLOCK         -                     2,500.00    2,500.00
+  LATE          2026-12-21 14:40       -150.00    2,350.00
+  FUEL          2026-12-21 14:40     -1,200.00    1,150.00
+  EXCESS_KM     2026-12-21 14:40       -300.00      850.00
+  DAMAGE        2026-12-21 14:40       -850.00        0.00
+  CLAIM         2026-12-21 14:40        650.00        0.00
+  Balance held                                        0.00
+  Claim raised                                      650.00
+  Release date    2026-12-24 14:40
+
+BOOKING B4 REJECTED OPEN_CLAIM
+CLAIM G1 PAID 650.00 remaining=0.00
+BOOKING B4 CONFIRMED mode=HOURLY price=80.00 deposit=500.00
+CANCELLED B4 BY HOST refund=80.00 credit=500.00 penalty=1,000.00
+DEPOSIT B4 RELEASED 500.00
+LEDGER B4 guest G1
+  BLOCK         -                       500.00      500.00
+  REFUND        2026-12-31 09:00       -500.00        0.00
+  Balance held                                        0.00
+  Claim raised                                        0.00
+  Release date    2026-12-31 09:00
+
+HOST STATEMENT H1
+  Trip B1
+    Trip price                                      700.00
+    Commission (20%)                               -140.00
+    Late charges                                    150.00
+    Fuel charges                                  1,200.00
+    Damage recovery                               1,500.00
+    Handling fee (5%)                               -75.00
+    Net payout                                    3,335.00
+    Protection fee (kept by platform)               150.00
+  Adjustment B4 HOST_CANCELLATION                -1,000.00
+  TOTAL NET PAYOUT                                2,335.00
