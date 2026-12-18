@@ -68,9 +68,9 @@ def test_weekend_multiplier_not_applied_in_daily_mode():     # A-4
 
 
 def test_choose_mode_unit():
-    assert choose_mode(True, Decimal("1"), Decimal("999")) is PricingMode.DAILY
-    assert choose_mode(False, Decimal("5"), Decimal("4")) is PricingMode.DAILY
-    assert choose_mode(False, Decimal("4"), Decimal("4")) is PricingMode.HOURLY
+    assert choose_mode(True, Decimal(1), Decimal(999)) is PricingMode.DAILY
+    assert choose_mode(False, Decimal(5), Decimal(4)) is PricingMode.DAILY
+    assert choose_mode(False, Decimal(4), Decimal(4)) is PricingMode.HOURLY
 
 
 def test_extension_weekday():

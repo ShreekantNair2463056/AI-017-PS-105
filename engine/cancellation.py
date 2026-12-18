@@ -21,8 +21,8 @@ from .money import ZERO, money
 
 H24 = timedelta(hours=24)
 H48 = timedelta(hours=48)
-HOST_CREDIT = Decimal("500")
-HOST_PENALTY = Decimal("1000")
+HOST_CREDIT = Decimal(500)
+HOST_PENALTY = Decimal(1000)
 
 
 class CancelledBy(str, Enum):
@@ -43,7 +43,7 @@ class CancellationResult:
 
 def guest_refund_pct(start: datetime, now: datetime) -> Decimal:
     if now > start:
-        return Decimal("0")                      # after start
+        return Decimal(0)                      # after start
     lead = start - now
     if lead > H48:
         return Decimal("1.00")

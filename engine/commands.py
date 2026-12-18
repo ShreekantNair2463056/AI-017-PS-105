@@ -20,13 +20,12 @@ Datetimes are ISO ('2026-12-21T10:00'), flags are Y/N.
 from __future__ import annotations
 
 from datetime import date, datetime
-from decimal import Decimal
 
 from . import printer
 from .cancellation import CancelledBy
 from .models import DamageItem, Segment, VehicleType
 from .money import to_decimal
-from .service import EngineError, ExtensionResult, Marketplace, QuoteResult, Rejection
+from .service import EngineError, ExtensionResult, Marketplace, Rejection
 
 # command -> (min args, max args)
 ARITY = {

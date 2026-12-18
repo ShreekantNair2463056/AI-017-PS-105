@@ -15,16 +15,32 @@ from datetime import datetime
 from decimal import Decimal
 
 from .availability import can_extend, is_available
-from .cancellation import CancelledBy, CancellationResult, cancel_booking
+from .cancellation import CancellationResult, CancelledBy, cancel_booking
 from .charges import compute_trip_charges, protection_fee
 from .deposit import (
-    DepositLedger, DepositOutcome, Dues, block_deposit, deposit_amount, pay_claim,
-    release_deposit, settle_deposit,
+    DepositLedger,
+    DepositOutcome,
+    Dues,
+    block_deposit,
+    deposit_amount,
+    pay_claim,
+    release_deposit,
+    settle_deposit,
 )
 from .eligibility import check_eligibility
 from .models import (
-    EXCESS_KM_RATE, KM_PER_HOUR, Booking, BookingStatus, DamageItem, Guest, Host,
-    PricingMode, Segment, TripReport, Vehicle, VehicleType,
+    EXCESS_KM_RATE,
+    KM_PER_HOUR,
+    Booking,
+    BookingStatus,
+    DamageItem,
+    Guest,
+    Host,
+    PricingMode,
+    Segment,
+    TripReport,
+    Vehicle,
+    VehicleType,
 )
 from .money import ZERO, money
 from .pricing import PriceQuote, extension_charge, quote_trip

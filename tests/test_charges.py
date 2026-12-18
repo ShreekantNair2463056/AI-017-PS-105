@@ -4,8 +4,13 @@ from decimal import Decimal
 import pytest
 
 from engine.charges import (
-    assessed_damage, compute_trip_charges, damage_liability, excess_km_charge,
-    fuel_charge, late_charges, protection_fee,
+    assessed_damage,
+    compute_trip_charges,
+    damage_liability,
+    excess_km_charge,
+    fuel_charge,
+    late_charges,
+    protection_fee,
 )
 from engine.models import Booking, DamageItem, Segment, TripReport, Vehicle, VehicleType
 from engine.pricing import quote_trip
@@ -122,18 +127,18 @@ def test_damage_without_report_time_counts():        # A-18
 
 
 def test_protected_liability_capped_at_1500():
-    assert damage_liability(Decimal("1500"), True, Decimal("2500")) == Decimal("1500.00")  # edge case
-    assert damage_liability(Decimal("4000"), True, Decimal("5000")) == Decimal("1500.00")
-    assert damage_liability(Decimal("900"), True, Decimal("5000")) == Decimal("900.00")
+    assert damage_liability(Decimal(1500), True, Decimal(2500)) == Decimal("1500.00")  # edge case
+    assert damage_liability(Decimal(4000), True, Decimal(5000)) == Decimal("1500.00")
+    assert damage_liability(Decimal(900), True, Decimal(5000)) == Decimal("900.00")
 
 
 def test_protected_cap_can_exceed_a_halved_deposit():  # bike, trust >= 80 -> deposit 500
-    assert damage_liability(Decimal("1500"), True, Decimal("500")) == Decimal("1500.00")
+    assert damage_liability(Decimal(1500), True, Decimal(500)) == Decimal("1500.00")
 
 
 def test_unprotected_liability_capped_at_deposit():  # A-8
-    assert damage_liability(Decimal("4000"), False, Decimal("3000")) == Decimal("3000.00")
-    assert damage_liability(Decimal("2000"), False, Decimal("3000")) == Decimal("2000.00")
+    assert damage_liability(Decimal(4000), False, Decimal(3000)) == Decimal("3000.00")
+    assert damage_liability(Decimal(2000), False, Decimal(3000)) == Decimal("2000.00")
 
 
 # ---- protection fee ----
@@ -158,7 +163,7 @@ def test_compute_trip_charges_end_to_end():
         "B1", 1000, 1060, 4, 2, mins(40),
         [DamageItem("dent", 800, photo=True)],
     )
-    c = compute_trip_charges(v, booking, quote, report, Decimal("5000"))
+    c = compute_trip_charges(v, booking, quote, report, Decimal(5000))
     assert c.excess_km == Decimal("180.00")          # 15 km x 12
     assert c.late.total == Decimal("150.00")         # 40 min -> 1 started hour x 1.5 x 100
     assert c.fuel == Decimal("1200.00")              # 2 eighths x 600

@@ -101,7 +101,7 @@ def test_statement_totals_with_penalty():
     st = HostStatement("H1")
     st.add_trip(settle_trip(host, Booking("B1", "G1", "V1", START, END), q, charges()))
     st.add_trip(settle_trip(host, Booking("B2", "G1", "V1", START, END), q, charges()))
-    st.add_penalty("B3", Decimal("1000"))
+    st.add_penalty("B3", Decimal(1000))
     assert st.total_payout == Decimal("1600.00")                # 2 x (1000 - 200)
     assert st.total_adjustments == Decimal("-1000.00")
     assert st.net_total == Decimal("600.00")

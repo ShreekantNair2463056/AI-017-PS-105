@@ -11,13 +11,18 @@ A-19 (protection fee is computed on the duration charge known at booking).
 """
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
-from typing import Iterable
 
 from .models import (
-    EXCESS_KM_RATE, FUEL_RATE_PER_EIGHTH, Booking, DamageItem, TripReport, Vehicle,
+    EXCESS_KM_RATE,
+    FUEL_RATE_PER_EIGHTH,
+    Booking,
+    DamageItem,
+    TripReport,
+    Vehicle,
 )
 from .money import ZERO, money
 from .pricing import PriceQuote
@@ -25,13 +30,13 @@ from .pricing import PriceQuote
 GRACE = timedelta(minutes=30)
 LATE_TIER1_HOURS = 3
 LATE_TIER1_MULT = Decimal("1.5")
-LATE_TIER2_MULT = Decimal("2")
+LATE_TIER2_MULT = Decimal(2)
 INCONVENIENCE_AFTER = timedelta(hours=6)
-INCONVENIENCE_FEE = Decimal("1000")
+INCONVENIENCE_FEE = Decimal(1000)
 DAMAGE_WINDOW = timedelta(hours=24)
-PROTECTION_CAP = Decimal("1500")
+PROTECTION_CAP = Decimal(1500)
 PROTECTION_RATE = Decimal("0.08")
-PROTECTION_MIN = Decimal("150")
+PROTECTION_MIN = Decimal(150)
 
 
 # --- Excess km (BR-12, BR-13) ---------------------------------------------
@@ -80,7 +85,7 @@ def fuel_charge(vehicle: Vehicle, start_fuel: int, end_fuel: int) -> Decimal:
 
 def assessed_damage(items: Iterable[DamageItem], trip_end: datetime) -> Decimal:
     """Sum of items reported with a photo within 24h of trip end (BR-25, A-7, A-18)."""
-    total = Decimal("0")
+    total = Decimal(0)
     for it in items:
         if not it.photo:
             continue

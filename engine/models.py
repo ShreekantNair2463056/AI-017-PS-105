@@ -43,24 +43,24 @@ class PricingMode(str, Enum):
 MIN_AGE = {VehicleType.CAR: 21, VehicleType.BIKE: 18}                      # BR-01
 
 DEPOSIT = {                                                                 # BR-14
-    Segment.HATCHBACK: Decimal("3000"),
-    Segment.SEDAN: Decimal("5000"),
-    Segment.SUV: Decimal("8000"),
-    Segment.LUXURY: Decimal("20000"),
-    Segment.BIKE: Decimal("1000"),
+    Segment.HATCHBACK: Decimal(3000),
+    Segment.SEDAN: Decimal(5000),
+    Segment.SUV: Decimal(8000),
+    Segment.LUXURY: Decimal(20000),
+    Segment.BIKE: Decimal(1000),
 }
 
 EXCESS_KM_RATE = {                                                          # BR-12
-    Segment.HATCHBACK: Decimal("8"),
-    Segment.SEDAN: Decimal("12"),
-    Segment.SUV: Decimal("12"),
-    Segment.LUXURY: Decimal("20"),
-    Segment.BIKE: Decimal("3"),
+    Segment.HATCHBACK: Decimal(8),
+    Segment.SEDAN: Decimal(12),
+    Segment.SUV: Decimal(12),
+    Segment.LUXURY: Decimal(20),
+    Segment.BIKE: Decimal(3),
 }
 
 FUEL_RATE_PER_EIGHTH = {                                                    # BR-23
-    VehicleType.CAR: Decimal("600"),
-    VehicleType.BIKE: Decimal("150"),
+    VehicleType.CAR: Decimal(600),
+    VehicleType.BIKE: Decimal(150),
 }
 
 KM_PER_HOUR = 15                                                            # BR-11
@@ -104,7 +104,7 @@ class Guest:
     age: int
     licence_valid_till: date       # last day the licence is valid (inclusive)
     trust_score: int
-    open_claim: Decimal = Decimal("0")   # unpaid damage claim; > 0 blocks booking (BR-04, BR-18)
+    open_claim: Decimal = Decimal(0)   # unpaid damage claim; > 0 blocks booking (BR-04, BR-18)
 
     def has_open_claim(self) -> bool:
         return self.open_claim > 0
@@ -131,7 +131,7 @@ class Booking:
     protection: bool = False
     status: BookingStatus = BookingStatus.CONFIRMED
     mode: PricingMode | None = None
-    deposit_blocked: Decimal = Decimal("0")
+    deposit_blocked: Decimal = Decimal(0)
 
     def __post_init__(self):
         if self.end <= self.start:

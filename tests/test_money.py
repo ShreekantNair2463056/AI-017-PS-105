@@ -1,6 +1,8 @@
 from decimal import Decimal
+
 import pytest
-from engine.money import money, fmt, to_decimal
+
+from engine.money import fmt, money, to_decimal
 
 
 def test_half_up_rounding():

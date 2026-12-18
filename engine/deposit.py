@@ -71,7 +71,7 @@ class Dues:
         }
 
     @classmethod
-    def from_charges(cls, c: ChargeBreakdown, cancellation: Decimal = ZERO) -> "Dues":
+    def from_charges(cls, c: ChargeBreakdown, cancellation: Decimal = ZERO) -> Dues:
         return cls(late=c.late_total, fuel=c.fuel, excess_km=c.excess_km,
                    damage=c.damage_liability, cancellation=money(cancellation))
 

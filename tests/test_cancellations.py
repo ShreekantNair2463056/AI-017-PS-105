@@ -4,13 +4,17 @@ from decimal import Decimal
 import pytest
 
 from engine.cancellation import (
-    CancelledBy, cancel_booking, guest_cancellation, guest_refund_pct, host_cancellation,
+    CancelledBy,
+    cancel_booking,
+    guest_cancellation,
+    guest_refund_pct,
+    host_cancellation,
 )
 from engine.models import Booking, BookingStatus, Host
 
 D = datetime
 START = D(2026, 12, 25, 12, 0)
-PRICE = Decimal("1000")
+PRICE = Decimal(1000)
 
 
 def before(**kw):

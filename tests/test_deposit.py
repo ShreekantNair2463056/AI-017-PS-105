@@ -5,12 +5,24 @@ import pytest
 
 from engine.charges import compute_trip_charges
 from engine.deposit import (
-    DEDUCTION_ORDER, Dues, EntryType, block_deposit, deposit_amount, pay_claim,
-    release_deposit, settle_deposit,
+    DEDUCTION_ORDER,
+    Dues,
+    EntryType,
+    block_deposit,
+    deposit_amount,
+    pay_claim,
+    release_deposit,
+    settle_deposit,
 )
 from engine.eligibility import OPEN_CLAIM, check_eligibility
 from engine.models import (
-    Booking, DamageItem, Guest, Segment, TripReport, Vehicle, VehicleType,
+    Booking,
+    DamageItem,
+    Guest,
+    Segment,
+    TripReport,
+    Vehicle,
+    VehicleType,
 )
 from engine.pricing import quote_trip
 
@@ -74,7 +86,7 @@ def test_order_constant_matches_spec():
 
 def test_dues_within_deposit_all_deducted_and_remainder_refundable():
     ledger, g = ledger_for()
-    out = settle_deposit(ledger, g, Dues(late=Decimal("150"), fuel=Decimal("600")), CLOSE)
+    out = settle_deposit(ledger, g, Dues(late=Decimal(150), fuel=Decimal(600)), CLOSE)
     assert out.shortfall == 0 and g.open_claim == 0
     assert out.deducted[EntryType.LATE] == Decimal("150.00")
     assert out.balance == Decimal("2250.00")
@@ -82,8 +94,8 @@ def test_dues_within_deposit_all_deducted_and_remainder_refundable():
 
 def test_charges_exceed_deposit_follow_order_and_raise_claim():
     ledger, g = ledger_for()                         # deposit 3000
-    dues = Dues(late=Decimal("1000"), fuel=Decimal("1200"), excess_km=Decimal("600"),
-                damage=Decimal("1500"), cancellation=Decimal("300"))
+    dues = Dues(late=Decimal(1000), fuel=Decimal(1200), excess_km=Decimal(600),
+                damage=Decimal(1500), cancellation=Decimal(300))
     out = settle_deposit(ledger, g, dues, CLOSE)
     # 1000 + 1200 + 600 = 2800 taken first; only 200 of damage still covered.
     assert out.deducted[EntryType.LATE] == Decimal("1000.00")
@@ -100,23 +112,23 @@ def test_charges_exceed_deposit_follow_order_and_raise_claim():
 
 def test_shortfall_claim_blocks_future_booking():     # BR-18 -> BR-04
     ledger, g = ledger_for()
-    settle_deposit(ledger, g, Dues(damage=Decimal("5000")), CLOSE)
+    settle_deposit(ledger, g, Dues(damage=Decimal(5000)), CLOSE)
     r = check_eligibility(g, vehicle(), D(2027, 1, 5))
     assert OPEN_CLAIM in r.reasons
 
 
 def test_paying_claim_unblocks_guest():
     ledger, g = ledger_for()
-    settle_deposit(ledger, g, Dues(damage=Decimal("5000")), CLOSE)   # claim 2000
-    assert pay_claim(g, Decimal("500")) == Decimal("500.00")
+    settle_deposit(ledger, g, Dues(damage=Decimal(5000)), CLOSE)   # claim 2000
+    assert pay_claim(g, Decimal(500)) == Decimal("500.00")
     assert g.has_open_claim()
-    pay_claim(g, Decimal("5000"))                                     # capped at what is owed
+    pay_claim(g, Decimal(5000))                                     # capped at what is owed
     assert not g.has_open_claim()
 
 
 def test_exact_fit_leaves_no_claim():
     ledger, g = ledger_for()
-    out = settle_deposit(ledger, g, Dues(damage=Decimal("3000")), CLOSE)
+    out = settle_deposit(ledger, g, Dues(damage=Decimal(3000)), CLOSE)
     assert out.shortfall == 0 and out.balance == 0 and g.open_claim == 0
 
 
@@ -145,7 +157,7 @@ def test_protected_1500_damage_with_halved_bike_deposit_raises_claim():
     v = vehicle(Segment.BIKE, VehicleType.BIKE)
     g = guest(85)                                     # deposit 500
     ledger = block_deposit(booking(protection=True), v, g)
-    out = settle_deposit(ledger, g, Dues(damage=Decimal("1500")), CLOSE)
+    out = settle_deposit(ledger, g, Dues(damage=Decimal(1500)), CLOSE)
     assert out.deducted[EntryType.DAMAGE] == Decimal("500.00")
     assert out.shortfall == Decimal("1000.00")
 
@@ -159,13 +171,13 @@ def settled(dues=Dues()):
 
 
 def test_not_released_before_three_days():
-    ledger, _ = settled(Dues(late=Decimal("150")))
+    ledger, _ = settled(Dues(late=Decimal(150)))
     assert release_deposit(ledger, CLOSE + timedelta(days=3) - timedelta(minutes=1)) == 0
     assert not ledger.released
 
 
 def test_released_at_three_days_with_no_claim():
-    ledger, _ = settled(Dues(late=Decimal("150")))
+    ledger, _ = settled(Dues(late=Decimal(150)))
     assert release_deposit(ledger, CLOSE + timedelta(days=3)) == Decimal("2850.00")
     assert ledger.released and ledger.balance == 0
     assert ledger.entries[-1].kind is EntryType.REFUND

@@ -1,5 +1,5 @@
 """Money helpers. All rupee amounts are Decimal, rounded half-up to 2 places (A-12)."""
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 
 CENT = Decimal("0.01")
 ZERO = Decimal("0.00")

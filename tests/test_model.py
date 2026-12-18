@@ -1,10 +1,20 @@
 from datetime import date, datetime
 from decimal import Decimal
+
 import pytest
 
 from engine.models import (
-    Booking, DamageItem, Guest, Segment, TripReport, Vehicle, VehicleType,
-    DEPOSIT, EXCESS_KM_RATE, FUEL_RATE_PER_EIGHTH, MIN_AGE,
+    DEPOSIT,
+    EXCESS_KM_RATE,
+    FUEL_RATE_PER_EIGHTH,
+    MIN_AGE,
+    Booking,
+    DamageItem,
+    Guest,
+    Segment,
+    TripReport,
+    Vehicle,
+    VehicleType,
 )
 
 D = datetime
@@ -33,7 +43,7 @@ def test_fuel_and_age_tables():  # BR-23, BR-01
 
 def test_vehicle_rates_become_decimal():
     v = Vehicle("V1", "H1", VehicleType.CAR, Segment.SEDAN, "200", 1500)
-    assert v.hourly_rate == Decimal("200") and v.daily_rate == Decimal("1500")
+    assert v.hourly_rate == Decimal(200) and v.daily_rate == Decimal(1500)
 
 
 def test_vehicle_rejects_float_rate():
@@ -65,9 +75,9 @@ def test_trip_report_validation():
 def test_guest_open_claim_flag():
     g = Guest("G1", "A", 25, date(2027, 1, 1), 70)
     assert not g.has_open_claim()
-    g.open_claim = Decimal("500")
+    g.open_claim = Decimal(500)
     assert g.has_open_claim()
 
 
 def test_damage_amount_decimal():
-    assert DamageItem("dent", "1500").amount == Decimal("1500")
+    assert DamageItem("dent", "1500").amount == Decimal(1500)

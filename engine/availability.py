@@ -5,8 +5,8 @@ Assumptions: A-1 (back-to-back bookings are allowed), A-11 (a gap of exactly
 """
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import datetime, timedelta
-from typing import Iterable
 
 from .models import Booking, BookingStatus
 

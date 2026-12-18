@@ -4,7 +4,11 @@ from decimal import Decimal
 import pytest
 
 from engine.eligibility import (
-    AGE, LICENCE, OPEN_CLAIM, TRUST, check_eligibility,
+    AGE,
+    LICENCE,
+    OPEN_CLAIM,
+    TRUST,
+    check_eligibility,
 )
 from engine.models import Guest, Segment, Vehicle, VehicleType
 
@@ -65,13 +69,13 @@ def test_low_trust_ok_for_non_luxury():
 
 
 def test_open_claim_blocks():                        # BR-04
-    r = check_eligibility(guest(open_claim=Decimal("250")), car(), END)
+    r = check_eligibility(guest(open_claim=Decimal(250)), car(), END)
     assert r.reasons == (OPEN_CLAIM,)
 
 
 def test_all_failures_reported_in_spec_order():
     g = guest(age=19, licence_valid_till=date(2026, 12, 25), trust_score=10,
-              open_claim=Decimal("1"))
+              open_claim=Decimal(1))
     r = check_eligibility(g, car(Segment.LUXURY), END)
     assert r.reasons == (AGE, LICENCE, TRUST, OPEN_CLAIM)
     assert r.first_reason == AGE

@@ -1,6 +1,8 @@
 from datetime import datetime
+
 import pytest
-from engine.timeutil import billed_hours, billed_days, is_weekend, weekend_hour_count
+
+from engine.timeutil import billed_days, billed_hours, is_weekend, weekend_hour_count
 
 D = datetime
 

@@ -31,7 +31,7 @@ class PriceQuote:
 def hourly_cost(vehicle: Vehicle, start: datetime, hours: int) -> tuple[Decimal, int]:
     """Sum hourly rate over each billed hour; weekend hours x1.2 (BR-07, A-2).
     Returns (rounded cost, weekend hour count)."""
-    total = Decimal("0")
+    total = Decimal(0)
     weekend = 0
     for i in range(hours):
         if is_weekend(start + i * HOUR):

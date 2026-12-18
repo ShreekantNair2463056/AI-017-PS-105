@@ -89,7 +89,7 @@ def bill_lines(b: Bill) -> list[str]:
 
 def ledger_lines(ledger: DepositLedger) -> list[str]:
     lines = [f"LEDGER {ledger.booking_id} guest {ledger.guest_id}"]
-    balance = Decimal("0")
+    balance = Decimal(0)
     for e in ledger.entries:
         if e.kind is EntryType.BLOCK:
             balance += e.amount
